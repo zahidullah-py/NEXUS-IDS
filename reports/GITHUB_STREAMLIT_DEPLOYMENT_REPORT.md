@@ -8,6 +8,7 @@ The project was pushed to the user-specified GitHub remote `https://github.com/z
 | --- | --- | --- |
 | Git repository initialized | PASS | Local branch is `main`. |
 | Initial commit created | PASS | `891c50d` — `Initial NEXUS IDS project`. |
+| Latest pushed commit | PASS | `1d30f54` on `main`; local branch tracks `origin/main`. |
 | Working tree after initial commit | PASS | Clean when checked. |
 | `.gitignore` reviewed | PASS | Excludes credentials, environments, caches, logs, and ZIP archives. |
 | Model and dataset in initial commit | PASS | `models/model.pkl` and `data/raw/RT_IoT2022_raw.csv` are tracked; both are below GitHub's 100 MB per-file limit. |
@@ -22,9 +23,9 @@ The project was pushed to the user-specified GitHub remote `https://github.com/z
 
 The initial commit includes the Streamlit application, its seven page modules, components, source code, model, model metadata, requirements, README, tests, and supporting project files. ZIP archives are excluded from Git to avoid committing redundant packages. The original dataset and saved model are included as requested; neither was changed as part of Git setup.
 
-The report update is included in commit `ea2672a`, which was pushed to `origin/main`. No credentials, access tokens, `.venv`, Python caches, logs, or ZIP archives were staged. Regression tests completed locally: 8 passed, 0 failed.
+Deployment report updates are included in commits `ea2672a` and `1d30f54`, both pushed to `origin/main`. No credentials, access tokens, `.venv`, Python caches, logs, or ZIP archives were staged. Regression tests completed locally: 8 passed, 0 failed.
 
-## Files that would be exposed by a push to the reported public repository
+## Files included in the push to the reported public repository
 
 The committed project includes the following especially relevant assets:
 
@@ -34,15 +35,15 @@ The committed project includes the following especially relevant assets:
 - `app/app.py`, all seven `app/pages/*.py` modules, `app/components/`, `src/`, `requirements.txt`, and `README.md`.
 - The remaining supporting project files in the 252-file initial project commit, plus the deployment report in a second local commit.
 
-These files are not credentials, but the model and dataset would be downloadable by anyone if pushed to a public repository. The current `.gitignore` excludes credentials, environments, caches, logs, and ZIP archives. An explicit confirmation is required before this public push.
+The model and dataset are now downloadable by anyone who can access the public repository. The user explicitly confirmed the push after reviewing this exposure. The current `.gitignore` excludes credentials, environments, caches, logs, and ZIP archives.
 
 ## Visibility and privacy
 
-The supplied target repository is described as **public**. No push has occurred, and no repository visibility has been changed by this work.
+The supplied target repository is described as **public**. The project was pushed there after the user explicitly confirmed that choice. No repository visibility was changed by this work.
 
 A private GitHub repository does not by itself make a Streamlit Community Cloud app private. The deployment's app visibility must be chosen separately. A public Streamlit app can be viewed by anyone with its URL; a private app restricts access to invited viewers who can sign in. The app visibility must be confirmed in Streamlit's deployment settings before publishing. Do not infer private app access from the repository setting.
 
-Streamlit Community Cloud may request expanded GitHub access to deploy a private repository. Review the requested GitHub authorization carefully and approve it only if you intend to grant that access. Authentication and permission approval were not performed by this run.
+Any Streamlit Cloud GitHub authorization prompt still needs to be reviewed before approval. Authentication and permission approval for Streamlit Cloud were not performed by this run.
 
 ## Exact stopping point and next steps
 
