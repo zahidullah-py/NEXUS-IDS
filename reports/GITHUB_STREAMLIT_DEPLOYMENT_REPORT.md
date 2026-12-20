@@ -2,7 +2,7 @@
 
 ## Current status
 
-The project was pushed to the user-specified GitHub remote `https://github.com/zahidullah-py/NEXUS-IDS`. The repository is described by the user as public. The successful `git push` response created remote branch `main` and configured local tracking. Loading the GitHub website and a follow-up `git ls-remote` request were blocked by DNS/network access in this session, so repository contents could not be independently read through the website.
+The project is pushed to `https://github.com/zahidullah-py/NEXUS-IDS` on `main`. Streamlit Community Cloud created a public deployment at `https://nexus-ids-zahidullah.streamlit.app/` after the user confirmed public visibility. The first deployment failed to load the saved model because Cloud selected scikit-learn 1.10.0 while the model metadata records 1.9.1. The dependency was pinned and the fix was pushed; the dashboard then loaded successfully.
 
 | Item | Status | Evidence / detail |
 | --- | --- | --- |
@@ -15,15 +15,23 @@ The project was pushed to the user-specified GitHub remote `https://github.com/z
 | Existing GitHub repository | PARTIAL | Target URL supplied: `https://github.com/zahidullah-py/NEXUS-IDS`; public status is user-reported. Website content could not be loaded for independent inspection. |
 | Public push approval | PASS | User explicitly confirmed pushing the model, dataset, and tracked project files to the public repository. |
 | Push | PASS | `git push -u origin main` returned `main -> main` and set upstream tracking. Remote website content could not subsequently be fetched due DNS/network failure. |
-| Streamlit Community Cloud deployment | PENDING | No deployment or live URL exists. |
-| Local regression tests | PASS | `python -m pytest --import-mode=importlib -q tests`: 8 passed in 19.20 seconds. |
-| Live app tests | NOT TESTED | Requires a deployment URL and browser access. |
+| Streamlit Community Cloud deployment | PASS | Public app `https://nexus-ids-zahidullah.streamlit.app/`; app uses repository `zahidullah-py/NEXUS-IDS`, branch `main`, file `app/app.py`, Python 3.13. |
+| Model loading after dependency fix | PASS | Cloud logs showed `scikit-learn==1.9.1`; Overview loaded dataset metrics and model profile with 82 input features. |
+| Local regression tests after dependency fix | PASS | 8 passed in 9.66 seconds. |
+| Live page/theme checks | PARTIAL | Overview, Traffic Analysis, Intrusion Detection, Batch Investigation pages loaded; Midnight Cyber and Arctic Professional were observed. Other pages and prediction actions remain pending. |
+| Live single prediction | PENDING | No record has yet been submitted through the full 82-field form. |
+| Live batch upload/prediction/download | PENDING | The Windows file chooser is open; upload awaits selecting the local 20-row CSV. |
+| Live screenshots | PENDING | No screenshots have been saved to the report folder yet. |
 
 ## Local commit contents
 
 The initial commit includes the Streamlit application, its seven page modules, components, source code, model, model metadata, requirements, README, tests, and supporting project files. ZIP archives are excluded from Git to avoid committing redundant packages. The original dataset and saved model are included as requested; neither was changed as part of Git setup.
 
-The deployment report corrections were pushed successfully to `origin/main`. No credentials, access tokens, `.venv`, Python caches, logs, or ZIP archives were staged. Regression tests completed locally: 8 passed, 0 failed.
+The deployment report and the scikit-learn pin are pushed to `origin/main`. No credentials, access tokens, `.venv`, Python caches, logs, or ZIP archives were staged. After pinning scikit-learn, the local suite completed with 8 passed, 0 failed. Local model loading also succeeded with runtime scikit-learn 1.9.1 and the metadata's 82 input features.
+
+## Deployment issue and fix
+
+The first Cloud runtime used Python 3.13.18 and scikit-learn 1.10.0 because `requirements.txt` allowed any version `>=1.3.0`. Cloud logs showed warnings that the saved estimators were serialized with scikit-learn 1.9.1, followed by `TypeError: __cinit__() takes exactly 4 positional arguments (3 given)` while unpickling `sklearn.tree._tree.Tree`. The runtime was set to Python 3.13, and `requirements.txt` was changed to `scikit-learn==1.9.1` to match `models/model_metadata.json`. The trained model, dataset, and feature schema were not modified. Commit `a135735` pushed the fix; after Cloud rebuilt, the Overview page displayed the metrics and charts without the model load error.
 
 ## Files included in the push to the reported public repository
 
@@ -39,23 +47,21 @@ The model and dataset are now downloadable by anyone who can access the public r
 
 ## Visibility and privacy
 
-The supplied target repository is described as **public**. The project was pushed there after the user explicitly confirmed that choice. No repository visibility was changed by this work.
+The supplied GitHub repository is **public**, as reported by the user, and the project was pushed after explicit confirmation. The Streamlit app is also **public**; the user explicitly confirmed deploying at `nexus-ids-zahidullah.streamlit.app`. Visitors can open the app without GitHub access.
 
-A private GitHub repository does not by itself make a Streamlit Community Cloud app private. The deployment's app visibility must be chosen separately. A public Streamlit app can be viewed by anyone with its URL; a private app restricts access to invited viewers who can sign in. The app visibility must be confirmed in Streamlit's deployment settings before publishing. Do not infer private app access from the repository setting.
-
-Any Streamlit Cloud GitHub authorization prompt still needs to be reviewed before approval. Authentication and permission approval for Streamlit Cloud were not performed by this run.
+The deployment form explicitly described the GitHub deployment route as a public app. No secrets were added to Streamlit settings.
 
 ## Exact stopping point and next steps
 
-Computer control returned the Chrome window title `Explain All Slides - Google Chrome`, but could not capture its accessibility state on repeated attempts. No GitHub or Streamlit page was opened. GitHub CLI is unavailable. A subsequent remote read also failed with `Could not resolve host: github.com`; the successful push response was received before this network failure.
+The live dashboard, Traffic Analysis, Intrusion Detection, and Batch Investigation pages were opened in Chrome. The deployment log was inspected to identify the model loading error and the successful dependency rebuild.
 
 To resume:
 
-1. Reconnect browser control or open `https://github.com/zahidullah-py/NEXUS-IDS` in Chrome to independently inspect the public repository and verify its files.
-2. Open `https://share.streamlit.io/`, sign in, and authorize requested repository access if you agree. Select repository `zahidullah-py/NEXUS-IDS`, branch `main`, and main file `app/app.py`.
-3. Before deploying, choose the **Streamlit app visibility** separately from GitHub repository visibility. The intended result stated in the task is a public app for a teacher; confirm the visibility in Streamlit before finalizing.
-4. Wait for deployment logs to finish, open the resulting live URL, and test all eight pages, both themes, single prediction, batch prediction, and CSV download. Record actual results and the URL here.
+1. Finish the batch file selection with `submission/test_data/nexus_ids_batch_test.csv`, then verify the 20 predictions and test the CSV download.
+2. Test a real single dataset row in the 82-field form; verify class and probability outputs.
+3. Inspect Explainable AI, Model Performance, Dataset Insights, and About Project in the live app.
+4. Capture genuine screenshots and update this report with the final results.
 
 ## Validation still required
 
-The local Git setup, commit, `.gitignore` exclusions, eight regression tests, and Git push responses were verified. The remote URL and visibility are user-reported; the GitHub website could not be loaded for independent inspection. Streamlit Cloud deployment, deployment logs, live page navigation, both themes, prediction workflows, and CSV download remain unverified. No live URL or successful deployment is claimed in this report.
+The local Git setup, public push, dependency fix, 8 regression tests, public deployment, and successful Overview render were verified. Traffic Analysis, Intrusion Detection, Batch Investigation, and both theme modes were observed. Remaining live page checks, a real single prediction, batch prediction/download, and screenshots are still pending. No claims are made for those unfinished checks.
