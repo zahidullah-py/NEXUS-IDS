@@ -1,0 +1,49 @@
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets and machine settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Jupyter transient state
+.ipynb_checkpoints/
+
+# Runtime logs and process markers
+*.log
+*.pid
+
+# Generated archives and temporary bundles
+reports/test_results/*.zip
+reports/backups/
+submission/NEXUS_IDS_Submission.zip
+
+# Keep the canonical model and original dataset tracked
+!models/model.pkl
+!data/raw/RT_IoT2022_raw.csv
+
+# Do not commit ZIP archives
+*.zip
+
+
+# Do not commit ZIP archives
+*.zip
+
