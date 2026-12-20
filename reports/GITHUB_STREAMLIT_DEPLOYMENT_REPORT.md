@@ -8,7 +8,7 @@ The project was pushed to the user-specified GitHub remote `https://github.com/z
 | --- | --- | --- |
 | Git repository initialized | PASS | Local branch is `main`. |
 | Initial commit created | PASS | `891c50d` — `Initial NEXUS IDS project`. |
-| Latest pushed commit | PASS | `1d30f54` on `main`; local branch tracks `origin/main`. |
+| Latest pushed state | PASS | Branch `main` tracks `origin/main`; the latest report corrections were pushed successfully. |
 | Working tree after initial commit | PASS | Clean when checked. |
 | `.gitignore` reviewed | PASS | Excludes credentials, environments, caches, logs, and ZIP archives. |
 | Model and dataset in initial commit | PASS | `models/model.pkl` and `data/raw/RT_IoT2022_raw.csv` are tracked; both are below GitHub's 100 MB per-file limit. |
@@ -23,7 +23,7 @@ The project was pushed to the user-specified GitHub remote `https://github.com/z
 
 The initial commit includes the Streamlit application, its seven page modules, components, source code, model, model metadata, requirements, README, tests, and supporting project files. ZIP archives are excluded from Git to avoid committing redundant packages. The original dataset and saved model are included as requested; neither was changed as part of Git setup.
 
-Deployment report updates are included in commits `ea2672a` and `1d30f54`, both pushed to `origin/main`. No credentials, access tokens, `.venv`, Python caches, logs, or ZIP archives were staged. Regression tests completed locally: 8 passed, 0 failed.
+The deployment report corrections were pushed successfully to `origin/main`. No credentials, access tokens, `.venv`, Python caches, logs, or ZIP archives were staged. Regression tests completed locally: 8 passed, 0 failed.
 
 ## Files included in the push to the reported public repository
 
