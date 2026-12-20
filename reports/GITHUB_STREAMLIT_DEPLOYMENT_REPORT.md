@@ -22,7 +22,7 @@ The project was pushed to the user-specified GitHub remote `https://github.com/z
 
 The initial commit includes the Streamlit application, its seven page modules, components, source code, model, model metadata, requirements, README, tests, and supporting project files. ZIP archives are excluded from Git to avoid committing redundant packages. The original dataset and saved model are included as requested; neither was changed as part of Git setup.
 
-The latest report update is committed locally and pending its follow-up push. The project push itself completed. No credentials, access tokens, `.venv`, Python caches, logs, or ZIP archives were staged. Regression tests completed locally: 8 passed, 0 failed.
+The report update is included in commit `ea2672a`, which was pushed to `origin/main`. No credentials, access tokens, `.venv`, Python caches, logs, or ZIP archives were staged. Regression tests completed locally: 8 passed, 0 failed.
 
 ## Files that would be exposed by a push to the reported public repository
 
@@ -51,11 +51,10 @@ Computer control returned the Chrome window title `Explain All Slides - Google C
 To resume:
 
 1. Reconnect browser control or open `https://github.com/zahidullah-py/NEXUS-IDS` in Chrome to independently inspect the public repository and verify its files.
-2. Push this updated report commit to `origin/main` after network access returns.
-3. Open `https://share.streamlit.io/`, sign in, and authorize requested repository access if you agree. Select repository `zahidullah-py/NEXUS-IDS`, branch `main`, and main file `app/app.py`.
-4. Before deploying, choose the **Streamlit app visibility** separately from GitHub repository visibility. The intended result stated in the task is a public app for a teacher; confirm the visibility in Streamlit before finalizing.
-5. Wait for deployment logs to finish, open the resulting live URL, and test all eight pages, both themes, single prediction, batch prediction, and CSV download. Record actual results and the URL here.
+2. Open `https://share.streamlit.io/`, sign in, and authorize requested repository access if you agree. Select repository `zahidullah-py/NEXUS-IDS`, branch `main`, and main file `app/app.py`.
+3. Before deploying, choose the **Streamlit app visibility** separately from GitHub repository visibility. The intended result stated in the task is a public app for a teacher; confirm the visibility in Streamlit before finalizing.
+4. Wait for deployment logs to finish, open the resulting live URL, and test all eight pages, both themes, single prediction, batch prediction, and CSV download. Record actual results and the URL here.
 
 ## Validation still required
 
-The local Git setup, commit, `.gitignore` exclusions, eight regression tests, and Git push response were verified. The remote URL and visibility are user-reported; the GitHub website could not be loaded for independent inspection. Streamlit Cloud deployment, deployment logs, live page navigation, both themes, prediction workflows, and CSV download remain unverified. No live URL or successful deployment is claimed in this report.
+The local Git setup, commit, `.gitignore` exclusions, eight regression tests, and Git push responses were verified. The remote URL and visibility are user-reported; the GitHub website could not be loaded for independent inspection. Streamlit Cloud deployment, deployment logs, live page navigation, both themes, prediction workflows, and CSV download remain unverified. No live URL or successful deployment is claimed in this report.
